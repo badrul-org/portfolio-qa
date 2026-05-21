@@ -1,4 +1,5 @@
 import React, { useEffect, useRef } from 'react';
+import { Link } from 'react-router-dom';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { Points, PointMaterial } from '@react-three/drei';
 import Lenis from '@studio-freight/lenis';
@@ -139,92 +140,6 @@ const PROJECTS = [
     tags: ['Robot Framework', 'JMeter', 'Locust', 'Python'], accent: 'primary' },
 ];
 
-const FREELANCE = [
-  {
-    title: 'DealMachine Property Scraper',
-    platform: 'Upwork · Real Estate Client',
-    body: 'Playwright automation that logs into DealMachine, scrapes property leads with owner contact data, and syncs results in real time to Google Sheets via the Sheets API.',
-    tags: ['Playwright', 'Python', 'Google Sheets API', 'Real Estate'],
-    accent: 'primary',
-  },
-  {
-    title: 'Google Maps Lead Generator',
-    platform: 'Upwork · Healthcare Client',
-    body: 'Scraped clinic and healthcare provider listings from Google Maps by location keyword — extracting names, addresses, phone numbers, and ratings into structured Google Sheets output.',
-    tags: ['Python', 'Google Maps', 'Google Sheets API', 'Web Scraping'],
-    accent: 'secondary',
-  },
-  {
-    title: 'Multi-Threaded Inspection Bot',
-    platform: 'Upwork · Property Management',
-    body: 'Multi-threaded Selenium automation querying Online RME databases for property inspection records across hundreds of addresses — parallel execution cut lookup time ~80%.',
-    tags: ['Selenium', 'Python', 'Multi-threading', 'CSV Export'],
-    accent: 'tertiary',
-  },
-  {
-    title: 'Customer Lookup Dashboard',
-    platform: 'Upwork · SaaS Client',
-    body: 'Flask web application providing address validation, sales tax rate lookup, PDF report generation, and CRM integration — an internal ops tool for field sales teams.',
-    tags: ['Flask', 'Python', 'PDF Generation', 'REST API'],
-    accent: 'primary',
-  },
-  {
-    title: 'Flight Price Monitor',
-    platform: 'Upwork · Travel Client',
-    body: 'Automated flight deal tracker using the Tequila.kiwi API — reads search criteria from Google Sheets, fetches prices across date ranges, calculates layover durations, and writes results back to Sheets.',
-    tags: ['Python', 'Tequila API', 'Google Sheets API', 'gspread'],
-    accent: 'secondary',
-  },
-  {
-    title: 'Property Data Deduplication Pipeline',
-    platform: 'Upwork · Real Estate Client',
-    body: 'Python utility merging multi-source property datasets from Excel files, deduplicating on key identifiers, and producing clean consolidated exports ready for CRM import.',
-    tags: ['Python', 'Pandas', 'Excel', 'Data Cleaning'],
-    accent: 'tertiary',
-  },
-  {
-    title: 'BIOTE Healthcare Provider Scraper',
-    platform: 'Upwork · Healthcare Data Client',
-    body: 'Multi-stage Selenium pipeline scraping bioidentical hormone therapy provider directories across all US states — with proxy rotation via WebShare.io to avoid blocks. Outputs structured CSV with name, address, and phone.',
-    tags: ['Selenium', 'Python', 'BeautifulSoup', 'Proxy Rotation'],
-    accent: 'primary',
-  },
-  {
-    title: 'ARAG-Bau E-commerce Scraper',
-    platform: 'Upwork · Swiss Machinery Client',
-    body: 'Automated Selenium bot selecting Brand/Model dropdown combinations on a Magento-powered machinery parts site, parsing embedded JSON for SKUs, prices, and product image URLs — exported to Excel.',
-    tags: ['Selenium', 'Python', 'JSON Parsing', 'Excel Export'],
-    accent: 'secondary',
-  },
-  {
-    title: 'ABN Business Registry Lookup',
-    platform: 'Upwork · Australian Business Client',
-    body: 'Batch processor reading ABN numbers from Excel, querying the Australian Business Register for company registration and ASIC details, and exporting enriched records back to Excel.',
-    tags: ['Python', 'Requests', 'BeautifulSoup', 'Regex'],
-    accent: 'tertiary',
-  },
-  {
-    title: 'Bookmark Manager — Web & Desktop',
-    platform: 'Upwork · Productivity Client',
-    body: 'Dual-implementation bookmark organiser: a Flask web app and a Tkinter desktop GUI. Imports Netscape-format bookmark files, deduplicates by URL, sorts alphabetically, and exports a clean HTML file.',
-    tags: ['Flask', 'Tkinter', 'Python', 'BeautifulSoup'],
-    accent: 'primary',
-  },
-  {
-    title: 'LexPressProperty Real Estate Scraper',
-    platform: 'Upwork · Mauritius Real Estate',
-    body: 'Paginated scraper for lexpressproperty.com extracting property listings with seller contact data (phone, mobile, WhatsApp) stored in data attributes — iterating hundreds of pages and exporting to Excel.',
-    tags: ['Python', 'Requests', 'BeautifulSoup', 'Pandas'],
-    accent: 'secondary',
-  },
-  {
-    title: 'WeShare Mauritius Property Scraper',
-    platform: 'Upwork · Mauritius Real Estate',
-    body: 'Scrapes weshare.mu property listings across paginated results, extracting owner names, locations, and contact numbers (including WhatsApp URLs parsed with regex) into structured Excel output.',
-    tags: ['Python', 'Requests', 'Regex', 'Excel Export'],
-    accent: 'tertiary',
-  },
-];
 
 const TESTIMONIALS = [
   { quote: "Badrul rebuilt our deployment confidence from zero. The Playwright + Allure + Slack pipeline he architected surfaces regressions the same hour a PR lands — it changed how we ship.",
@@ -308,7 +223,6 @@ function App() {
           { id: 'about', label: 'About' },
           { id: 'experience', label: 'Experience' },
           { id: 'projects', label: 'Work' },
-          { id: 'freelance', label: 'Freelance' },
           { id: 'toolkit', label: 'Toolkit' },
           { id: 'feedback', label: 'Feedback' },
           { id: 'contact', label: 'Contact' },
@@ -338,6 +252,11 @@ function App() {
                   </button>
                 </li>
               ))}
+              <li>
+                <Link to="/freelance" className="px-4 py-2 rounded-full hover:text-white hover:bg-white/5 transition-colors tracking-widest text-xs font-semibold">
+                  <ScrambleText text="FREELANCE" />
+                </Link>
+              </li>
             </ul>
             <Magnetic strength={0.3}>
               <button data-cursor="HIRE ME" onClick={() => scrollTo('contact')} className="flex items-center gap-2 bg-white text-background px-5 py-2.5 rounded-full text-xs font-bold tracking-widest hover:bg-primary transition-colors group">
@@ -674,58 +593,6 @@ function App() {
           </div>
         </section>
 
-        {/* ───── FREELANCE AUTOMATION ───── */}
-        <section id="freelance" className="relative py-32 px-6 md:px-12">
-          <div className="absolute inset-0 grid-bg opacity-40 pointer-events-none" />
-          <div className="aurora animate-float-slower" style={{ width: 500, height: 500, background: '#4ae176', top: '20%', left: '-10%', opacity: 0.15 }} />
-
-          <div className="max-w-7xl mx-auto relative">
-            <FadeUp className="mb-16">
-              <p className="text-secondary font-mono text-xs tracking-[0.4em] uppercase mb-4 flex items-center gap-3">
-                <span className="h-px w-8 bg-secondary" /> [ 04 ] Freelance Automation
-              </p>
-              <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
-                <MaskReveal
-                  as="h2"
-                  text="Scraping & automation builds"
-                  className="font-display text-5xl md:text-7xl text-white font-bold tracking-tight block"
-                  stagger={0.09}
-                  duration={1.3}
-                />
-                <p className="text-white/50 font-mono text-xs tracking-widest uppercase">[ Python · Playwright · Scrapy ]</p>
-              </div>
-            </FadeUp>
-
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-              {FREELANCE.map((p, i) => {
-                const a = accentMap[p.accent];
-                return (
-                  <SlideIn key={p.title} from={i % 2 === 0 ? 'left' : 'right'} distance={80} duration={0.9} delay={(i % 3) * 0.1}>
-                    <TiltCard className="h-full group">
-                      <div className="h-full grad-border bg-surface-high/20 backdrop-blur-xl rounded-2xl p-7 hover:bg-surface-high/40 transition-colors relative overflow-hidden flex flex-col">
-                        <div className={`absolute -top-16 -right-16 w-48 h-48 rounded-full bg-gradient-to-br ${a.grad} to-transparent opacity-0 group-hover:opacity-10 blur-2xl transition-opacity duration-700 pointer-events-none`} />
-                        <div className="flex items-start justify-between mb-5">
-                          <span className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-full border ${a.border} ${a.bg} text-[11px] ${a.text} font-mono tracking-widest uppercase`}>
-                            {String(i + 1).padStart(2, '0')}
-                          </span>
-                        </div>
-                        <p className={`${a.text} font-mono text-[10px] tracking-widest uppercase font-bold mb-2`}>{p.platform}</p>
-                        <h3 className="text-white font-bold text-xl font-display leading-snug mb-3">{p.title}</h3>
-                        <p className="text-on-surface-variant text-sm leading-relaxed flex-1">{p.body}</p>
-                        <div className="mt-5 flex flex-wrap gap-2">
-                          {p.tags.map(t => (
-                            <span key={t} className={`px-2.5 py-1 text-[10px] font-mono rounded-full border ${a.border} ${a.bg} ${a.text} font-bold`}>{t}</span>
-                          ))}
-                        </div>
-                      </div>
-                    </TiltCard>
-                  </SlideIn>
-                );
-              })}
-            </div>
-          </div>
-        </section>
-
         {/* ───── 3D TOOL CAROUSEL ───── */}
         <section id="toolkit" className="relative py-32 px-6 md:px-12 overflow-hidden bg-[#020812]">
           {/* Solid backdrop so transparent carousel cards read cleanly */}
@@ -844,7 +711,7 @@ function App() {
           <div className="max-w-6xl mx-auto">
             <FadeUp className="mb-16">
               <p className="text-primary font-mono text-xs tracking-[0.4em] uppercase mb-4 flex items-center gap-3">
-                <span className="h-px w-8 bg-primary" /> [ 05 ] Credentials
+                <span className="h-px w-8 bg-primary" /> [ 04 ] Credentials
               </p>
               <MaskReveal
                 as="h2"
@@ -895,7 +762,7 @@ function App() {
 
           <FadeUp className="max-w-6xl mx-auto px-6 md:px-12 mb-16 text-center">
             <p className="text-primary font-mono text-xs tracking-[0.4em] uppercase mb-4 flex items-center justify-center gap-3">
-              <span className="h-px w-8 bg-primary" /> [ 06 ] Feedback
+              <span className="h-px w-8 bg-primary" /> [ 05 ] Feedback
             </p>
             <MaskReveal
               as="h2"
@@ -945,7 +812,7 @@ function App() {
           <div className="max-w-7xl mx-auto relative">
             <FadeUp className="mb-16 max-w-3xl">
               <p className="text-primary font-mono text-xs tracking-[0.4em] uppercase mb-4 flex items-center gap-3">
-                <span className="h-px w-8 bg-primary" /> [ 07 ] Let's collaborate
+                <span className="h-px w-8 bg-primary" /> [ 06 ] Let's collaborate
               </p>
               <MaskReveal
                 as="h2"
