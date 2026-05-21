@@ -109,7 +109,7 @@ export const FREELANCE_PROJECTS = [
   },
   {
     title: 'BIOTE Healthcare Provider Scraper',
-    platform: 'Upwork',
+    platform: 'Fiverr',
     client: 'Healthcare Directory Data · USA',
     period: '2024',
     description:
@@ -127,7 +127,7 @@ export const FREELANCE_PROJECTS = [
   },
   {
     title: 'ARAG-Bau E-commerce Scraper',
-    platform: 'Upwork',
+    platform: 'Fiverr',
     client: 'Machinery Parts Catalogue · Switzerland',
     period: '2023',
     description:
@@ -145,7 +145,7 @@ export const FREELANCE_PROJECTS = [
   },
   {
     title: 'ABN Business Registry Lookup',
-    platform: 'Upwork',
+    platform: 'Fiverr',
     client: 'Business Compliance Data · Australia',
     period: '2023',
     description:
@@ -163,7 +163,7 @@ export const FREELANCE_PROJECTS = [
   },
   {
     title: 'Bookmark Manager — Web & Desktop',
-    platform: 'Upwork',
+    platform: 'Fiverr',
     client: 'Productivity Tool · Remote Client',
     period: '2023',
     description:
@@ -181,7 +181,7 @@ export const FREELANCE_PROJECTS = [
   },
   {
     title: 'LexPressProperty Real Estate Scraper',
-    platform: 'Upwork',
+    platform: 'Fiverr',
     client: 'Real Estate Leads · Mauritius',
     period: '2023',
     description:
@@ -199,7 +199,7 @@ export const FREELANCE_PROJECTS = [
   },
   {
     title: 'WeShare Mauritius Property Scraper',
-    platform: 'Upwork',
+    platform: 'Fiverr',
     client: 'Real Estate Leads · Mauritius',
     period: '2023',
     description:
