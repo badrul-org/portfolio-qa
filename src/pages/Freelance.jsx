@@ -14,6 +14,7 @@ const accentMap = {
 
 export default function Freelance() {
   useEffect(() => {
+    document.title = 'Freelance Projects | Badrul Alam';
     window.scrollTo(0, 0);
     const lenis = new Lenis({
       duration: 1.4,
@@ -22,7 +23,10 @@ export default function Freelance() {
     });
     const raf = (time) => { lenis.raf(time); requestAnimationFrame(raf); };
     requestAnimationFrame(raf);
-    return () => lenis.destroy();
+    return () => {
+      lenis.destroy();
+      document.title = 'Badrul Alam | Senior Software QA Engineer & SDET';
+    };
   }, []);
 
   return (
