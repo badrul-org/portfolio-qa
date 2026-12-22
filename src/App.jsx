@@ -530,6 +530,34 @@ function App() {
                 );
               })}
             </div>
+
+            {/* Ventures */}
+            <FadeUp className="mt-20">
+              <p className="text-tertiary font-mono text-xs tracking-[0.4em] uppercase mb-6 flex items-center gap-3">
+                <span className="h-px w-8 bg-tertiary" /> Ventures
+              </p>
+              <TiltCard className="group" max={4}>
+                <article className="grad-border bg-surface-high/30 backdrop-blur-2xl rounded-3xl p-8 md:p-10 hover:bg-surface-high/50 transition-colors duration-500 relative overflow-hidden">
+                  <div className="absolute -top-20 -right-20 w-72 h-72 rounded-full bg-gradient-to-br from-tertiary to-transparent opacity-0 group-hover:opacity-15 blur-3xl transition-opacity duration-700 pointer-events-none" />
+                  <h3 className="text-2xl md:text-3xl text-white font-bold font-display mb-4">
+                    Co-founder, BugViso
+                  </h3>
+                  <p className="text-on-surface-variant text-base md:text-lg leading-relaxed max-w-3xl">
+                    <a
+                      href="https://bugviso.com"
+                      target="_blank"
+                      rel="noopener"
+                      className="text-tertiary hover:text-white underline decoration-tertiary/40 hover:decoration-white underline-offset-4 transition-colors font-medium"
+                    >
+                      BugViso
+                    </a>{' '}
+                    is a website audit tool. It opens a site in a real browser, checks SEO,
+                    speed, accessibility and security, and gives a ranked list of fixes. I
+                    co-founded it.
+                  </p>
+                </article>
+              </TiltCard>
+            </FadeUp>
           </div>
         </section>
 
