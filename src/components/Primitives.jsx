@@ -490,7 +490,7 @@ export function TiltCard({ children, className, max = 8 }) {
       className={cn('relative will-change-transform', className)}
     >
       <motion.div style={{ background }} className="absolute inset-0 rounded-[inherit] pointer-events-none z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-      <div style={{ transform: 'translateZ(40px)' }} className="relative">
+      <div style={{ transform: 'translateZ(40px)' }} className="relative h-full">
         {children}
       </div>
     </motion.div>

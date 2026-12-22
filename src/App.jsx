@@ -532,23 +532,34 @@ function App() {
             </div>
 
             {/* Ventures */}
-            <FadeUp className="mt-20">
-              <p className="text-tertiary font-mono text-xs tracking-[0.4em] uppercase mb-6 flex items-center gap-3">
+            <FadeUp className="mt-24">
+              <p className="text-tertiary font-mono text-xs tracking-[0.4em] uppercase mb-3 flex items-center gap-3">
                 <span className="h-px w-8 bg-tertiary" /> Ventures
               </p>
-              <div className="grid md:grid-cols-2 gap-6">
+              <h3 className="font-display text-3xl md:text-4xl text-white font-bold tracking-tight mb-8">
+                Products I&apos;m building.
+              </h3>
+              <div className="grid md:grid-cols-2 gap-6 items-stretch">
                 <TiltCard className="h-full group" max={4}>
-                  <article className="h-full grad-border bg-surface-high/30 backdrop-blur-2xl rounded-3xl p-8 md:p-10 hover:bg-surface-high/50 transition-colors duration-500 relative overflow-hidden">
-                    <div className="absolute -top-20 -right-20 w-72 h-72 rounded-full bg-gradient-to-br from-tertiary to-transparent opacity-0 group-hover:opacity-15 blur-3xl transition-opacity duration-700 pointer-events-none" />
+                  <article className="h-full flex flex-col grad-border bg-[#071324]/80 backdrop-blur-2xl rounded-3xl p-8 md:p-10 hover:bg-[#0a1a30]/85 transition-colors duration-500 relative overflow-hidden">
+                    <div className="absolute -top-20 -right-20 w-60 h-60 rounded-full bg-tertiary/15 blur-3xl pointer-events-none group-hover:bg-tertiary/25 transition-colors duration-700" />
+                    <div className="flex items-center justify-between gap-4 mb-6">
+                      <div className="w-11 h-11 rounded-2xl bg-tertiary/15 border border-tertiary/30 flex items-center justify-center">
+                        <Bug className="w-5 h-5 text-tertiary" />
+                      </div>
+                      <span className="font-mono text-[10px] tracking-[0.25em] uppercase text-tertiary font-bold px-3 py-1 rounded-full border border-tertiary/30 bg-tertiary/10">
+                        Website Audit
+                      </span>
+                    </div>
                     <h3 className="text-2xl md:text-3xl text-white font-bold font-display mb-4">
                       Co-founder, BugViso
                     </h3>
-                    <p className="text-on-surface-variant text-base md:text-lg leading-relaxed">
+                    <p className="text-on-surface-variant text-base leading-relaxed mb-8">
                       <a
                         href="https://bugviso.com"
                         target="_blank"
                         rel="noopener"
-                        className="text-tertiary hover:text-white underline decoration-tertiary/40 hover:decoration-white underline-offset-4 transition-colors font-medium"
+                        className="text-tertiary hover:text-white underline decoration-tertiary/40 hover:decoration-white underline-offset-4 transition-colors font-semibold"
                       >
                         BugViso
                       </a>{' '}
@@ -556,20 +567,35 @@ function App() {
                       speed, accessibility and security, and gives a ranked list of fixes. I
                       co-founded it.
                     </p>
+                    <div className="mt-auto flex flex-wrap gap-2">
+                      {['SEO', 'Speed', 'Accessibility', 'Security'].map((tag) => (
+                        <span key={tag} className="px-3 py-1.5 text-[11px] font-mono rounded-full border border-white/10 bg-white/5 text-white/75">
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
                   </article>
                 </TiltCard>
                 <TiltCard className="h-full group" max={4}>
-                  <article className="h-full grad-border bg-surface-high/30 backdrop-blur-2xl rounded-3xl p-8 md:p-10 hover:bg-surface-high/50 transition-colors duration-500 relative overflow-hidden">
-                    <div className="absolute -top-20 -right-20 w-72 h-72 rounded-full bg-gradient-to-br from-primary to-transparent opacity-0 group-hover:opacity-15 blur-3xl transition-opacity duration-700 pointer-events-none" />
+                  <article className="h-full flex flex-col grad-border bg-[#071324]/80 backdrop-blur-2xl rounded-3xl p-8 md:p-10 hover:bg-[#0a1a30]/85 transition-colors duration-500 relative overflow-hidden">
+                    <div className="absolute -top-20 -right-20 w-60 h-60 rounded-full bg-primary/15 blur-3xl pointer-events-none group-hover:bg-primary/25 transition-colors duration-700" />
+                    <div className="flex items-center justify-between gap-4 mb-6">
+                      <div className="w-11 h-11 rounded-2xl bg-primary/15 border border-primary/30 flex items-center justify-center">
+                        <Rocket className="w-5 h-5 text-primary" />
+                      </div>
+                      <span className="font-mono text-[10px] tracking-[0.25em] uppercase text-primary font-bold px-3 py-1 rounded-full border border-primary/30 bg-primary/10">
+                        QR Print Platform
+                      </span>
+                    </div>
                     <h3 className="text-2xl md:text-3xl text-white font-bold font-display mb-4">
                       Founder, ScanPrint
                     </h3>
-                    <p className="text-on-surface-variant text-base md:text-lg leading-relaxed">
+                    <p className="text-on-surface-variant text-base leading-relaxed mb-8">
                       <a
                         href="https://scanprint.org"
                         target="_blank"
                         rel="noopener"
-                        className="text-primary hover:text-white underline decoration-primary/40 hover:decoration-white underline-offset-4 transition-colors font-medium"
+                        className="text-primary hover:text-white underline decoration-primary/40 hover:decoration-white underline-offset-4 transition-colors font-semibold"
                       >
                         ScanPrint
                       </a>{' '}
@@ -577,6 +603,13 @@ function App() {
                       Customers scan a QR code to upload files from their phone and print
                       securely, with files automatically deleted after printing. I founded it.
                     </p>
+                    <div className="mt-auto flex flex-wrap gap-2">
+                      {['QR Printing', 'Shop Management', 'Privacy-first'].map((tag) => (
+                        <span key={tag} className="px-3 py-1.5 text-[11px] font-mono rounded-full border border-white/10 bg-white/5 text-white/75">
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
                   </article>
                 </TiltCard>
               </div>
